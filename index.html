@@ -286,7 +286,7 @@ env.innerHTML=`
 const bookG=$('bookG');
 const leafEl=(id,front,back,x=0)=>{const d=document.createElement('div');d.className='el';d.id=id;d.style.cssText=`left:${x}px;top:${-H/2}px;width:${W}px;height:${H}px;transform-origin:0 50%`;d.innerHTML=front+back.replace('class="face','class="face back');bookG.appendChild(d);return d};
 leafEl('base',P16,`<div class="face img bk" style="background-image:url(img/cover-back.jpg);box-shadow:0 30px 50px -20px rgba(31,58,82,.4)"></div>`);
-const pocketLeaf=`<div class="face leafp"><svg viewBox="0 0 350 498" style="position:absolute;inset:0;width:100%;height:100%"><image href="img/card-1846-3.jpg" x="62" y="150" width="226" height="316" preserveAspectRatio="none"/><path d="M0 230 H130 A45 45 0 0 0 220 230 H350 V498 H0 Z" fill="rgba(255,255,255,.55)" stroke="#fff" stroke-width="2.5"/></svg></div>`;
+const pocketLeaf=`<div class="face leafp"><svg viewBox="0 0 350 498" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><image id="pcard" style="transition:transform .9s cubic-bezier(.3,.7,.2,1)" href="img/card-1846-3.jpg" x="62" y="150" width="226" height="316" preserveAspectRatio="none"/><path d="M0 230 H130 A45 45 0 0 0 220 230 H350 V498 H0 Z" fill="rgba(255,255,255,.55)" stroke="#fff" stroke-width="2.5"/></svg></div>`;
 const passLeaf=`<div class="face leafp" style="background:rgba(236,232,224,.75);overflow:visible"><div class="passport" id="pass"><span>PASSPORT</span></div><div class="corner" style="left:0;top:0;width:84px;height:84px;clip-path:polygon(0 0,100% 0,0 100%)"></div><div class="corner" style="left:0;bottom:0;width:84px;height:84px;clip-path:polygon(0 0,0 100%,100% 100%)"></div></div>`;
 leafEl('pleaf',passLeaf,pocketLeaf,W);
 
@@ -384,6 +384,7 @@ let render=function(){
 }
 const CH=[['Whole kit',0],['Envelope',1],['Inside',3],['Jacket',4],['Booklet',7],['Passport',15],['Cards',16]];
 $('chap').innerHTML=CH.map(([n,i])=>`<button data-i="${i}">${n}</button>`).join('');
+let pulling=0;const pull=to=>{if(pulling)return;pulling=1;const c=$('pcard'),n=nav;cur.forEach(([h,b])=>b.style.opacity=0);c.style.transform='translateY(-145px)';setTimeout(()=>{pulling=0;if(n===nav)go(to);setTimeout(()=>{c.style.transition='none';c.style.transform='';c.offsetWidth;c.style.transition=''},700)},950)};
 const go=i=>{nav++;step=Math.max(0,Math.min(S.length-1,i));drx=dry=0;render()};
 $('chap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 /* ---------- hotspots ---------- */
@@ -395,8 +396,8 @@ const HS={
  4:[{a:'L0',fx:.3,fy:.6,l:'Open the booklet',to:7},{a:'L0',fx:.5,fy:.77,l:'Band detail',to:6},{a:'L0',fx:.94,fy:.1,l:'Turn it round',to:5}],
  5:[{a:'base',fx:.5,fy:.4,l:'Open the booklet',to:7},{a:'slvB',fx:.85,fy:.77,l:'Look closer at the band',to:6},{a:'base',fx:.08,fy:.08,l:'Front',to:4,left:1}],
  6:[{a:'kb',fx:.06,fy:.06,l:'Back to the jacket',to:5,left:1},{a:'kb',fx:.94,fy:.94,l:'Open the booklet',to:7}],
- 14:[{a:'pleaf',fx:.5,fy:.12,l:'Unfold the flap',to:15,left:1},{a:'pleaf',fx:.5,fy:.72,l:'The cards',to:16,left:1}],
- 15:[{a:'pleaf',fx:.5,fy:.5,l:'Slide it in again',to:15},{a:'pleaf',fx:.96,fy:.06,l:'Point Point cards',to:16},{a:'L7',fx:.5,fy:.92,l:'Back to the pages',to:14,left:1}],
+ 14:[{a:'pleaf',fx:.5,fy:.12,l:'Unfold the flap',to:15,left:1},{a:'pleaf',fx:.5,fy:.72,l:'The cards',to:16,left:1,pull:1}],
+ 15:[{a:'pleaf',fx:.5,fy:.5,l:'Slide it in again',to:15},{a:'pleaf',fx:.96,fy:.06,l:'Fold the flap back',to:14},{a:'L7',fx:.5,fy:.92,l:'Back to the pages',to:14,left:1}],
  0:[{a:'env',fx:.5,fy:.74,l:'Envelope',to:1},{a:'L0',fx:.5,fy:.45,l:'Booklet',to:4},{a:'c4',fx:.5,fy:.5,l:'Cards',to:16}]
 };
 
@@ -426,7 +427,7 @@ function placeNotes(){const vw=innerWidth,vh=innerHeight;let paths='';
  nl.innerHTML=paths;}
 const hs=$('hs');let cur=[],until=0,raf=0,showT=0;
 function buildHS(){
- cur=(HS[step]||[]).map(h=>{const b=document.createElement('button');b.className='hot'+(h.left?' left':'');b.innerHTML=`<span class="d">${h.to===step?'↻':h.to<step?'←':'→'}</span><span class="l">${h.l}</span>`;b.setAttribute('aria-label',h.l);b.onclick=()=>go(h.to);return [h,b]});
+ cur=(HS[step]||[]).map(h=>{const b=document.createElement('button');b.className='hot'+(h.left?' left':'');b.innerHTML=`<span class="d">${h.to===step?'↻':h.to<step?'←':'→'}</span><span class="l">${h.l}</span>`;b.setAttribute('aria-label',h.l);b.onclick=()=>h.pull?pull(h.to):go(h.to);return [h,b]});
  hs.replaceChildren(...cur.map(x=>x[1]));
 }
 function placeHS(){
