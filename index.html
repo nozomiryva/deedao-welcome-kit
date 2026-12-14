@@ -137,11 +137,11 @@ body.mob .nav{gap:8px}
 body.mob .nav .stp{display:block;flex:1;height:44px;border-radius:22px;background:#fff;font-size:14px}
 body.mob .nav .stp.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 body.mob .nav .stp:disabled{opacity:.35}
-body.mob .hot,body.mob .hot.left{flex-direction:column;gap:3px;transform:translate(-50%,-14px)}
-body.mob .hot .d{width:28px;height:28px;font-size:13px;box-shadow:0 4px 10px -4px rgba(247,110,79,.6),inset 0 0 0 2px rgba(255,255,255,.85)}
+body.mob .hot,body.mob .hot.left{flex-direction:column;gap:2px;transform:translate(-50%,-10px);padding:6px}
+body.mob .hot .d{width:20px;height:20px;font-size:10px;box-shadow:0 4px 10px -4px rgba(247,110,79,.6),inset 0 0 0 1.5px rgba(255,255,255,.85)}
 body.mob .hot .d::before{animation-name:plm}
 @keyframes plm{0%{transform:scale(.8);opacity:.45}100%{transform:scale(1.55);opacity:0}}
-body.mob .hot .l{font-size:11px;padding:3px 8px;background:rgba(255,255,255,.94)}
+body.mob .hot .l{font-size:10px;padding:2px 7px;background:rgba(255,255,255,.82);box-shadow:none}
 body.mob.land .dock{right:auto;top:0;width:300px;justify-content:flex-end;border-radius:0;border-top:0;border-right:1px solid rgba(31,58,82,.1);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 body.mob.land .cap p{min-height:0}
 body.mob.land .mnotes.has{display:none}
@@ -158,6 +158,18 @@ body.clean #scrub{opacity:0}
 #scrub:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:16px}
 .wm{right:max(3vw,16px,env(safe-area-inset-right,0px));top:calc(max(22px,env(safe-area-inset-top,0px)) + 24px);font:600 11px Figtree;letter-spacing:.04em;color:var(--mute);opacity:.6}
 body.mob .wm{top:calc(max(20px,env(safe-area-inset-top,0px)) + 5px);z-index:5}
+#cv{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(247,246,243,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s;perspective:1600px;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv.on{opacity:1;pointer-events:auto}
+#cvc{position:relative;width:min(76vw,calc(62vh*250/350),440px);aspect-ratio:250/350;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1);cursor:pointer;transform:scale(.9)}
+#cv.on #cvc{transform:scale(1)}
+#cv.on #cvc.fl{transform:rotateY(180deg)}
+#cvc .face{border-radius:4.8% / 3.4%;box-shadow:0 24px 50px -18px rgba(31,58,82,.45)}
+#cvx{position:absolute;right:max(16px,3vw,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(31,58,82,.2);background:#fff;color:var(--ink);font:600 22px/1 Figtree;cursor:pointer}
+#cvn{display:flex;align-items:center;gap:16px;font:600 13px Figtree;color:var(--mute)}
+#cvn button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(31,58,82,.2);background:#fff;color:var(--ink);font:600 18px/1 Figtree;cursor:pointer}
+#cvn span{min-width:150px;text-align:center}
+#cvn b{display:block;font:800 15px Figtree;color:var(--ink);font-variant-numeric:tabular-nums}
+#cardG .card{cursor:pointer}
 #intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#FFFFFF 0,#F8F7F4 55%,#EEECE7 100%);transition:opacity .6s;cursor:pointer}
 #intro svg{width:min(72vw,560px);height:auto;overflow:visible}
 #intro.out{opacity:0;pointer-events:none}
@@ -202,6 +214,7 @@ body.mob .wm{top:calc(max(20px,env(safe-area-inset-top,0px)) + 5px);z-index:5}
 </div>
 <div class="notes wait" id="notes"><svg id="nl"></svg></div>
 <div class="hs wait" id="hs"></div>
+<div id="cv" role="dialog" aria-label="Point Point card"><button id="cvx" aria-label="Close">×</button><div id="cvc"><div class="face img" id="cvf"></div><div class="face img back" id="cvb"></div></div><div id="cvn"><button id="cvp" aria-label="Previous card">←</button><span><b id="cvi"></b>Tap the card to flip it</span><button id="cvq" aria-label="Next card">→</button></div></div>
 <input type="range" class="wait" id="scrub" tabindex="-1" min="1" max="8" step="0.01" value="1" aria-label="Drag to flip through the booklet">
 
 <script>
@@ -314,8 +327,8 @@ const S=[
  {t:'Underground',en:'After dark, Beijing gets louder, and somehow kinder.',book:{open:7}},
  {t:'P.S.',en:'The last spread points to the cards. A clear flap with a card pocket lies over the final page.',book:{open:8}},
  {t:'Passport leaf',en:'Unfold the flap and slide your passport in. Two clear corner pockets hold it, so it travels with the booklet.',book:{open:8,leaf:1,pass:1},cam:{rx:22,ry:0,w:W*3.8,h:H*1.5,cx:W*.8}},
- {t:'Point Point cards',en:'Eight cards by situation: eat and drink, shop, get around, visit, get help.',cards:'fan',cam:{rx:10,ry:0,w:1500,h:640,cy:20}},
- {t:'Flip and point',en:'Chinese on top for them. Pinyin and English underneath for you.',cards:'back',cam:{rx:10,ry:0,w:1500,h:640,cy:20}}
+ {t:'Point Point cards',en:'Eight cards by situation: eat and drink, shop, get around, visit, get help. Tap a card to open it.',cards:'fan',cam:{rx:10,ry:0,w:1500,h:640,cy:20}},
+ {t:'Flip and point',en:'Chinese on top for them. Pinyin and English underneath for you. Tap a card to open it.',cards:'back',cam:{rx:10,ry:0,w:1500,h:640,cy:20}}
 ];
 const ENV0={x:0,y:0,z:0,rx:0,ry:0,s:1,door:0},BOOK0={x:0,y:0,z:0,rx:0,ry:0,s:1,open:0,leaf:0},CAM0={rx:22,ry:0,w:W*2+140,h:H+150,cx:0,cy:0};
 const stage=$('stage'),world=$('world');
@@ -379,13 +392,11 @@ const HS={
  1:[{a:'env',fx:.5,fy:.68,l:'Open the doors',to:3},{a:'env',fx:.92,fy:.1,l:'Turn it over',to:2}],
  2:[{a:'env',fx:.5,fy:.5,l:'Open the doors',to:3}],
  3:[{a:'dl',fx:.5,fy:.45,l:'Point Point cards',to:16,left:1},{a:'env',fx:.5,fy:.4,l:'Lift the jacket',to:4},{a:'env',fx:.05,fy:.95,l:'Close',to:1,left:1}],
- 4:[{a:'L0',fx:.5,fy:.4,l:'Open the booklet',to:7},{a:'L0',fx:.92,fy:.77,l:'Turn it round',to:5}],
+ 4:[{a:'L0',fx:.3,fy:.6,l:'Open the booklet',to:7},{a:'L0',fx:.5,fy:.77,l:'Band detail',to:6},{a:'L0',fx:.94,fy:.1,l:'Turn it round',to:5}],
  5:[{a:'base',fx:.5,fy:.4,l:'Open the booklet',to:7},{a:'slvB',fx:.85,fy:.77,l:'Look closer at the band',to:6},{a:'base',fx:.08,fy:.08,l:'Front',to:4,left:1}],
  6:[{a:'kb',fx:.06,fy:.06,l:'Back to the jacket',to:5,left:1},{a:'kb',fx:.94,fy:.94,l:'Open the booklet',to:7}],
  14:[{a:'pleaf',fx:.5,fy:.12,l:'Unfold the flap',to:15,left:1},{a:'pleaf',fx:.5,fy:.72,l:'The cards',to:16,left:1}],
  15:[{a:'pleaf',fx:.5,fy:.5,l:'Slide it in again',to:15},{a:'pleaf',fx:.96,fy:.06,l:'Point Point cards',to:16},{a:'L7',fx:.5,fy:.92,l:'Back to the pages',to:14,left:1}],
- 16:[{a:'c3',fx:.5,fy:.45,l:'Flip them over',to:17},{a:'c7',fx:.6,fy:.1,l:'The whole kit',to:0}],
- 17:[{a:'c4',fx:.5,fy:.45,l:'Flip back',to:16},{a:'c7',fx:.6,fy:.1,l:'The whole kit',to:0}],
  0:[{a:'env',fx:.5,fy:.74,l:'Envelope',to:1},{a:'L0',fx:.5,fy:.45,l:'Booklet',to:4},{a:'c4',fx:.5,fy:.5,l:'Cards',to:16}]
 };
 
@@ -459,10 +470,21 @@ window.addEventListener('keydown',e=>{
  else if(k==='h'||k==='H')document.body.classList.toggle('clean');
  else if(k==='r'||k==='R'){drx=dry=0;render()}
 });
+/* ---------- single card view ---------- */
+const cv=$('cv'),cvc=$('cvc');let cvI=-1,cvD=null;
+const cvShow=(i,fl)=>{cvI=(i+N)%N;$('cvf').style.backgroundImage=`url(img/card-1846-${FR[cvI]}.jpg)`;$('cvb').style.backgroundImage=`url(img/card-1846-${BK[cvI]}.jpg)`;$('cvi').textContent=`${cvI+1} / ${N}`;cvc.classList.toggle('fl',!!fl)};
+const cvOpen=(i,fl)=>{cvShow(i,fl);cv.classList.add('on')},cvClose=()=>{cv.classList.remove('on');cvI=-1};
+const cvStep=d=>{const fl=cvc.classList.contains('fl');cvc.style.transition='none';cvShow(cvI+d,fl);cvc.offsetWidth;cvc.style.transition=''};
+$('cvx').onclick=cvClose;$('cvp').onclick=()=>cvStep(-1);$('cvq').onclick=()=>cvStep(1);
+cv.addEventListener('pointerdown',e=>{cvD={x:e.clientX,y:e.clientY,t:e.target}});
+cv.addEventListener('pointerup',e=>{if(!cvD)return;const dx=e.clientX-cvD.x,dy=e.clientY-cvD.y,t=cvD.t;cvD=null;if(t.closest('button'))return;
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))cvStep(dx<0?1:-1);else if(Math.abs(dx)+Math.abs(dy)<10){if(t.closest('#cvc'))cvc.classList.toggle('fl');else if(t===cv)cvClose()}});
+window.addEventListener('keydown',e=>{if(cvI<0)return;e.stopImmediatePropagation();e.preventDefault();const k=e.key;if(k==='Escape')cvClose();else if(k==='ArrowRight')cvStep(1);else if(k==='ArrowLeft')cvStep(-1);else if(k===' '||k==='Enter'||k==='ArrowUp'||k==='ArrowDown')cvc.classList.toggle('fl')},true);
 let drag=null;
 stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx:drx,ry:dry,moved:0};stage.setPointerCapture(e.pointerId);world.style.transition='none'});
 stage.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);dry=drag.ry+(e.clientX-drag.x)*.35;drx=Math.max(-30,Math.min(50,drag.rx-(e.clientY-drag.y)*.25));render()});
 const end=()=>{if(drag){drag=null;world.style.transition=''}};
+stage.addEventListener('pointerup',e=>{const cm=S[step].cards;if(drag&&drag.moved<8&&(cm==='fan'||cm==='back')){const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest('.card');if(c)cvOpen(+c.id.slice(1),cm==='back')}});
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 stage.addEventListener('dblclick',()=>{drx=dry=0;render()});
 const m=location.hash.match(/^#step-(\d+)$/);if(m)step=Math.max(0,Math.min(S.length-1,m[1]-1));
