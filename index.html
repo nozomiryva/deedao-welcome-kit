@@ -145,7 +145,19 @@ body.mob .hot .l{font-size:11px;padding:3px 8px;background:rgba(255,255,255,.94)
 body.mob.land .dock{right:auto;top:0;width:300px;justify-content:flex-end;border-radius:0;border-top:0;border-right:1px solid rgba(31,58,82,.1);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 body.mob.land .cap p{min-height:0}
 body.mob.land .mnotes.has{display:none}
-@media(prefers-reduced-motion:reduce){.world,.g,.el,.card,.shadow{transition:none}}
+@media(prefers-reduced-motion:reduce){.world,.g,.el,#bookG>.el,.card,.shadow{transition:none}}
+#bookG>.el{transition:transform 1.7s cubic-bezier(.45,.05,.25,1)}
+#bookG.scrub>.el{transition:none}
+#scrub{position:fixed;z-index:3;margin:0;padding:0;height:32px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none;transition:opacity .4s}
+#scrub.wait{opacity:0;pointer-events:none}
+body.clean #scrub{opacity:0}
+#scrub::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(31,58,82,.2)}
+#scrub::-moz-range-track{height:4px;border-radius:2px;background:rgba(31,58,82,.2)}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--ember);border:3px solid #fff;box-shadow:0 3px 8px -2px rgba(247,110,79,.7)}
+#scrub::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ember);border:3px solid #fff;box-shadow:0 3px 8px -2px rgba(247,110,79,.7)}
+#scrub:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:16px}
+.wm{right:max(3vw,16px,env(safe-area-inset-right,0px));top:calc(max(22px,env(safe-area-inset-top,0px)) + 24px);font:600 11px Figtree;letter-spacing:.04em;color:var(--mute);opacity:.6}
+body.mob .wm{top:calc(max(20px,env(safe-area-inset-top,0px)) + 5px);z-index:5}
 #intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#FFFFFF 0,#F8F7F4 55%,#EEECE7 100%);transition:opacity .6s;cursor:pointer}
 #intro svg{width:min(72vw,560px);height:auto;overflow:visible}
 #intro.out{opacity:0;pointer-events:none}
@@ -180,6 +192,7 @@ body.mob.land .mnotes.has{display:none}
 </div></div>
 
 <div class="ui top"><b>DeeDao Welcome Kit</b><span id="count"></span></div>
+<div class="ui wm">© 2026 Jiaxi Gao</div>
 <div class="ui hint">Hover to find the points · drag to rotate · F fullscreen</div>
 <div class="dock" id="dock">
 <div class="ui cap"><h2 id="t"></h2><p id="en"></p></div>
@@ -189,6 +202,7 @@ body.mob.land .mnotes.has{display:none}
 </div>
 <div class="notes wait" id="notes"><svg id="nl"></svg></div>
 <div class="hs wait" id="hs"></div>
+<input type="range" class="wait" id="scrub" tabindex="-1" min="1" max="8" step="0.01" value="1" aria-label="Drag to flip through the booklet">
 
 <script>
 {/* logo intro: plays on a fresh open (no #step in the link); tap to skip */
@@ -317,6 +331,7 @@ for(let i=7;i<=14;i++)S[i].m={cam:{w:W*2+50,h:H+150}};
 S[16].m=S[17].m={cam:{rx:10,ry:0,w:1130,h:800}};
 let step=0,drx=0,dry=0,nav=0;
 const vis=(el,on)=>{clearTimeout(el._t);if(on)el.style.visibility='visible';else el._t=setTimeout(()=>{el.style.visibility='hidden'},1150)};
+const setLeaves=p=>leaves.forEach((l,i)=>{const f=Math.max(0,Math.min(1,p-i));l.style.transform=`translateZ(${2+(N-i)*1.4+(2*i-N)*1.4*f}px) rotateY(${-180*f}deg)`;});
 let render=function(){
  setMode();
  const s=PORT&&S[step].m?{...S[step],...S[step].m}:LAND&&S[step].lm?{...S[step],...S[step].lm}:S[step];
@@ -332,7 +347,7 @@ let render=function(){
  const B=b||{...BOOK0,y:1600,z:-400};
  const ox=B.leaf?-W/2:B.open?0:-W/2;
  bookG.style.transform=`translate3d(${B.x}px,${B.y}px,${B.z}px) rotateX(${B.rx}deg) rotateY(${B.ry}deg) scale(${B.s}) translateX(${ox}px)`;
- leaves.forEach((l,i)=>{const o=i<B.open;l.style.transform=`translateZ(${o?2+i*1.4:2+(N-i)*1.4}px) rotateY(${o?-180:0}deg)`;});
+ setLeaves(B.open);
  $('pleaf').style.visibility=B.ry?'hidden':'';{const p=$('pass');if(p._nav!==nav){p._nav=nav;clearTimeout(p._t);if(B.pass){p.style.transition='none';p.style.transform='translate(430px,-70px) rotate(9deg)';p.style.boxShadow='0 30px 40px -10px rgba(31,58,82,.45)';p.offsetWidth;p._t=setTimeout(()=>{p.style.transition='';p.style.transform='translate(0,0) rotate(0)';p.style.boxShadow=''},1300)}else{p.style.transition='none';p.style.transform='';p.style.boxShadow=''}}}$('pleaf').style.transform=B.leaf?'translateZ(0px) rotateY(0deg)':'translateZ(.8px) rotateY(-180deg)';
  $('bcorn').style.opacity=(e&&!B.open&&!B.leaf&&B.z<=10&&!B.ry&&B.s===1)?1:0;$('bcorn').style.transform=`translateX(${-ox}px) translateX(${-W/2}px) translateZ(22px)`;{const on=!B.open&&!B.leaf;['slvF','slvB'].forEach(i=>$(i).style.opacity=on?1:0);}
  const sh=$('bsh'),x0=B.open?-W:0,x1=B.leaf?2*W:W;
@@ -373,7 +388,7 @@ const HS={
  17:[{a:'c4',fx:.5,fy:.45,l:'Flip back',to:16},{a:'c7',fx:.6,fy:.1,l:'The whole kit',to:0}],
  0:[{a:'env',fx:.5,fy:.5,l:'Envelope',to:1},{a:'L0',fx:.5,fy:.45,l:'Booklet',to:4},{a:'c4',fx:.5,fy:.5,l:'Cards',to:16}]
 };
-for(let st=7;st<=13;st++){const o=st-6;HS[st]=[{a:L(o),fx:.93,fy:.95,l:st===13?'P.S.':'Next page',to:st+1},{a:L(o-1),fx:.07,fy:.95,l:st===7?'Close':'Previous',to:st===7?4:st-1,left:1}];}
+
 
 /* ---------- knit band macro ---------- */
 {const knit=(id,c1,c2,hi)=>`<pattern id="${id}" width="16" height="13" patternUnits="userSpaceOnUse"><rect width="16" height="13" fill="${c2}"/><path d="M2.5 0.5 C3.5 7 6.5 10.5 8 12.5 M13.5 0.5 C12.5 7 9.5 10.5 8 12.5" fill="none" stroke="${c1}" stroke-width="5.2" stroke-linecap="round"/><path d="M3.2 1.2 C4 6 6 9 7.4 10.8 M12.8 1.2 C12 6 10 9 8.6 10.8" fill="none" stroke="${hi}" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/></pattern>`;
@@ -408,13 +423,19 @@ function placeHS(){
  cur.forEach(([h,b])=>{const r=$(h.a).getBoundingClientRect();let x=r.left+r.width*h.fx,y=r.top+r.height*h.fy;
   if(A){const hw=b.offsetWidth/2+4;x=Math.max(A.x+hw,Math.min(A.x+A.w-hw,x));y=Math.max(A.y+18,Math.min(A.y+A.h-40,y))}
   b.style.left=x+'px';b.style.top=y+'px'});
+ if(scOn){const a=$('L0').getBoundingClientRect(),b=$('base').getBoundingClientRect(),l=Math.min(a.left,b.left),r=Math.max(a.right,b.right),w=r-l;scr.style.left=l+w*.12+'px';scr.style.width=w*.76+'px';scr.style.top=Math.max(a.bottom,b.bottom)+12+'px'}
  placeNotes();near();
  if(performance.now()<until)raf=requestAnimationFrame(placeHS);else raf=0;
 }
 function trackHS(ms){until=Math.max(until,performance.now()+ms);if(!raf)raf=requestAnimationFrame(placeHS)}
-let lastStep=-1;
+let lastStep=-1,scOn=false,scrubbing=false;const scr=$('scrub');
+scr.addEventListener('input',()=>{scrubbing=true;bookG.classList.add('scrub');setLeaves(+scr.value);const st=6+Math.round(+scr.value);if(st!==step){step=st;$('t').textContent=S[st].t;$('en').textContent=S[st].en;$('count').textContent=`${st+1} / ${S.length}`}});
+const scEnd=()=>{if(!scrubbing)return;scrubbing=false;scr.blur();bookG.offsetWidth;bookG.classList.remove('scrub');lastStep=-1;go(6+Math.round(+scr.value))};
+scr.addEventListener('change',scEnd);scr.addEventListener('pointerup',scEnd);scr.addEventListener('pointercancel',scEnd);
+
 const _render=render;
 render=function(){_render();
+ {const b=S[step].book;scOn=!!(b&&b.open&&!b.leaf);scr.classList.toggle('wait',!scOn);if(scOn&&!scrubbing)scr.value=b.open;}
  {const k=!!S[step].kb;vis($('kbG'),k);$('kbG').style.transform=k?'translate3d(0,0,0) rotateX(14deg) rotateY(-16deg)':'translate3d(0,1600px,-400px)';}
  if(step!==lastStep){lastStep=step;buildHS();buildNotes();notesEl.classList.add('wait');setTimeout(()=>notesEl.classList.remove('wait'),1100);hs.classList.add('wait');clearTimeout(showT);showT=setTimeout(()=>hs.classList.remove('wait'),step===15?2900:1000);
   [...$('chap').children].forEach(x=>{const i=+x.dataset.i,nx=CH.find(c=>c[1]>i);x.classList.toggle('on',step>=i&&(!nx||step<nx[1]))});
