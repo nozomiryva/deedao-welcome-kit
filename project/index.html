@@ -25,7 +25,7 @@ nav{display:flex;flex-wrap:wrap;gap:10px}nav a{padding:11px 20px;border-radius:9
 </style>
 <header class="hero"><div><img class="lg" src="i/logo.svg" alt="DeeDao 地道">
 <span><h1>Beijing,<br><b>beyond the surface<i class="d">.</i></b></h1><p style="margin-top:20px">DeeDao is a travel brand that helps foreign visitors experience the real Beijing, freely and confidently, through the eyes of local insiders. It is my MFA thesis at Academy of Art University.</p></span>
-<nav aria-label="On this page"><a href="#slides">Presentation</a><a href="#films">Films</a><a href="#kit">3D Welcome Kit</a><a href="#book">Process book</a></nav>
+<nav aria-label="On this page"><a href="#slides">Presentation</a><a href="#films">App film</a><a href="#outpost">Airport film</a><a href="#posters">Posters</a><a href="#kit">3D Welcome Kit</a><a href="#book">Process book</a></nav>
 <p style="font-weight:600">Jiaxi (Divian) Gao, 2026</p></div>
 <img class="ph" src="i/hero.jpg" alt="The Bell Tower at the end of a grey-brick hutong in Beijing"></header>
 
@@ -40,13 +40,37 @@ nav{display:flex;flex-wrap:wrap;gap:10px}nav a{padding:11px 20px;border-radius:9
 <div class="car" id="car" tabindex="0" aria-label="Presentation slides"></div><a class="btn" style="margin-top:24px" href="DeeDao_Thesis_Presentation_Jiaxi_Gao.pdf" download>Download the PDF, 12.5 MB</a></div></section>
 
 <style>
-#films{background:var(--ink);color:var(--white)}.fm{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);margin-top:34px;align-items:start}
-.fm video{width:100%;border-radius:18px;background:#0B141C}.fm h3{margin:18px 0 4px;font-size:22px;font-weight:600}.fm p{color:#C9D2DA}
-@media(max-width:700px){.fm{grid-template-columns:1fr}.fm figure+figure video{max-width:320px}}figure{margin:0}
+#films{background:var(--ink);color:var(--white)}#films p,#outpost p{color:#C9D2DA}figure{margin:0}h3{margin:0;font-size:22px;font-weight:600;line-height:1.25}
+.where{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}.where div{border-top:2px solid var(--ember);padding-top:14px}.where h3{font-size:18px;margin-bottom:4px}.where p{font-size:16px}
+.lap{max-width:940px;margin:38px auto 0}.lap video{width:100%;aspect-ratio:16/9;background:#0B141C;border:clamp(7px,1.4vw,14px) solid #0B141C;border-radius:clamp(12px,2vw,22px) clamp(12px,2vw,22px) 0 0}
+.lap::after{content:"";display:block;height:clamp(9px,1.6vw,17px);margin:0 -5%;border-radius:3px 3px 16px 16px;background:linear-gradient(#DDE1E4,#A9B2BA)}
+@media(max-width:700px){.where{grid-template-columns:1fr;gap:16px}.lap{padding:0 5%}}
 </style>
-<section id="films"><div class="w"><h2>Two films, <b>best with sound<i class="d">.</i></b></h2><div class="fm">
-<figure><video controls playsinline preload="none" poster="i/app.jpg" src="v/app-promo.mp4" style="aspect-ratio:16/9"></video><h3>The App, 1:30</h3><p>Match with local insiders, shape your own day, and hear the story behind each stop.</p></figure>
-<figure><video controls playsinline preload="none" poster="i/door.jpg" src="v/every-door.mp4" style="aspect-ratio:9/16"></video><h3>Every Door, 0:40</h3><p>Made for the Outpost, the screens travelers pass at the airport.</p></figure></div></div></section>
+<section id="films"><div class="w"><h2>The app film, <b>before the trip<i class="d">.</i></b></h2><p style="margin-top:14px">A 90-second promo that introduces the DeeDao app to travelers while they are still planning at home. Best with sound.</p>
+<div class="lap"><video controls playsinline preload="none" poster="i/app.jpg" src="v/app-promo.mp4"></video></div>
+<div class="where"><div><h3>Where it plays</h3><p>Online, in widescreen: the website, app launch and video ads.</p></div><div><h3>What it shows</h3><p>Matching with local insiders, shaping your own day, and the story behind each stop.</p></div><div><h3>What it leads to</h3><p>Opening the app and building a first plan.</p></div></div></div></section>
+
+<style>
+#outpost{background:#14283A;color:var(--white)}.wide{width:100%;border-radius:18px;margin-top:34px}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}.pts img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:70% 50%;border-radius:14px;margin-bottom:12px}.pts h3{font-size:18px}.pts p{font-size:15.5px}
+.full{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(26px,5vw,64px);align-items:center;margin-top:clamp(44px,7vw,76px)}.full video{width:100%;aspect-ratio:9/16;border-radius:18px;background:#0B141C}
+@media(max-width:800px){.pts{grid-template-columns:1fr 1fr}}@media(max-width:700px){.full{grid-template-columns:1fr}.full video{max-width:320px}}
+</style>
+<section id="outpost"><div class="w"><h2>Every Door, <b>the moment you land<i class="d">.</i></b></h2><p style="margin-top:14px">A 40-second vertical film for the Outpost: DeeDao screens along the arrival route at Beijing Capital Airport T3. Here it is in place, in the arrivals hall.</p>
+<video class="wide" autoplay muted loop playsinline onclick="this.paused?this.play():this.pause()" preload="auto" poster="i/p-hall.jpg" src="v/arrivals-hall.mp4" style="aspect-ratio:16/9" aria-label="Mockup of the film playing on a totem in the arrivals hall"></video>
+<div class="pts">
+<figure><img src="i/p-corridor.jpg" alt="Screen in the arrivals corridor"><h3>1. Arrivals corridor</h3><p>Catches the eye. The film runs on loop.</p></figure>
+<figure><img src="i/p-bag.jpg" alt="Tall screen beside the baggage belt"><h3>2. Baggage claim</h3><p>Plays while travelers wait for their bags.</p></figure>
+<figure><img src="i/p-hall.jpg" style="object-position:50% 50%" alt="Totem in the arrivals hall"><h3>3. Arrivals hall</h3><p>A totem with a QR code: scan to hear an insider.</p></figure>
+<figure><img src="i/p-express.jpg" style="object-position:88% 50%" alt="Screen by the Airport Express escalator"><h3>4. Airport Express</h3><p>One more chance to scan on the way into the city.</p></figure></div>
+<div class="full"><video controls playsinline preload="none" poster="i/door.jpg" src="v/every-door.mp4"></video><div><h2 style="font-size:clamp(26px,3.4vw,38px)">Watch the full film, <b>with sound<i class="d">.</i></b></h2><p style="margin-top:14px">Door after door opens onto a Beijing most visitors never see. Before travelers leave the airport, they have already met the insiders.</p></div></div></div></section>
+
+<style>.og{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}.og img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;margin-bottom:12px}.og h3{font-size:18px}.og p{font-size:15.5px;color:var(--soft)}@media(max-width:700px){.og{grid-template-columns:1fr}}</style>
+<section id="posters" style="background:var(--white)"><div class="w"><h2>Insider posters, <b>across the city<i class="d">.</i></b></h2><p style="margin-top:14px">Each poster introduces one insider, so travelers meet a person before a brand. They work alone or join into one long wall, with a QR code that opens the app.</p>
+<img class="wide" src="i/o-wall.jpg" alt="A street wall covered in DeeDao insider posters, with a pedestrian walking past">
+<div class="og"><figure><img src="i/o-subway.jpg" alt="Poster on a screen above a subway entrance"><h3>Subway</h3><p>Screens above station entrances.</p></figure>
+<figure><img src="i/o-road.jpg" alt="Full-colour poster wall along a road"><h3>Roadside</h3><p>A wall of insiders along the street.</p></figure>
+<figure><img src="i/o-bus.jpg" alt="Wide poster at a bus stop"><h3>Bus stop</h3><p>Shelter posters across the city.</p></figure></div></div></section>
 
 <style>.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}.two .btn{margin-top:26px}@media(max-width:700px){.two{grid-template-columns:1fr}}</style>
 <section id="kit" style="background:#F5F2ED"><div class="w"><h2>The Welcome Kit, <b>in 3D<i class="d">.</i></b></h2><img src="i/kit.jpg" alt="An envelope, a booklet in a clear sleeve and eight Point Point Cards" style="margin:26px 0;width:100%">
