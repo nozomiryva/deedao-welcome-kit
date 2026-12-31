@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>DeeDao, thesis project by Jiaxi Gao</title>
+<meta name="description" content="A travel brand for Beijing: presentation, films, 3D Welcome Kit and process book.">
+<meta property="og:title" content="DeeDao 地道, by Jiaxi Gao"><meta property="og:description" content="Beijing, beyond the surface. MFA thesis project.">
+<meta property="og:image" content="https://nozomiryva.github.io/deedao-welcome-kit/project/s/s-01.jpg"><meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&display=swap">
+<style>
+:root{color-scheme:light;--ember:#F76E4F;--jade:#59B29B;--ink:#1F3A52;--peach:#F2C2BD;--white:#FBFAF7;--paper:#F4F1EC;--soft:#4A5E70}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Figtree,"Noto Sans SC",sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}h1,h2{font-weight:300;letter-spacing:-.02em;line-height:1.06;margin:0}h1 b,h2 b{font-weight:600}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4.4vw,46px)}i.d{font-style:normal;color:var(--ember)}p{margin:0;max-width:56ch}
+section{padding:clamp(52px,8vw,92px) 0}img,video{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;background:var(--ember);color:var(--ink);font-weight:700;text-decoration:none;border:0;font-size:16px;font-family:inherit;cursor:pointer}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--white);min-height:min(620px,88vh)}
+.hero div{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:34px}
+.hero img.ph{width:100%;height:100%;object-fit:cover;object-position:50% 30%}.hero .lg{width:min(330px,80%)}
+nav{display:flex;flex-wrap:wrap;gap:10px}nav a{padding:11px 20px;border-radius:99px;background:var(--ink);color:var(--white);text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img.ph{height:44vh;order:-1}}
+</style>
+<header class="hero"><div><img class="lg" src="i/logo.svg" alt="DeeDao 地道">
+<span><h1>Beijing,<br><b>beyond the surface<i class="d">.</i></b></h1><p style="margin-top:20px">DeeDao is a travel brand that helps foreign visitors experience the real Beijing, freely and confidently, through the eyes of local insiders. It is my MFA thesis at Academy of Art University.</p></span>
+<nav aria-label="On this page"><a href="#slides">Presentation</a><a href="#films">Films</a><a href="#kit">3D Welcome Kit</a><a href="#book">Process book</a></nav>
+<p style="font-weight:600">Jiaxi (Divian) Gao, 2026</p></div>
+<img class="ph" src="i/hero.jpg" alt="The Bell Tower at the end of a grey-brick hutong in Beijing"></header>
+
+<style>
+#slides .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none}
+.car img{flex:none;width:100%;aspect-ratio:16/9;scroll-snap-align:center;border-radius:18px;background:#ECECE6}
+.ctl{display:flex;align-items:center;gap:12px;font-weight:600;font-variant-numeric:tabular-nums}.ctl .btn{background:var(--ink);color:var(--white);padding:0 20px}
+</style>
+<section id="slides"><div class="w"><div class="top"><span><h2>The whole story, <b>in 29 slides<i class="d">.</i></b></h2><p style="margin-top:14px">The problem, the research, the brand and the three deliverables. The quickest way in.</p></span>
+<span class="ctl"><button class="btn" id="pv" aria-label="Previous slide">Back</button><span id="ct" aria-live="polite">1 / 29</span><button class="btn" id="nx" aria-label="Next slide">Next</button></span></div>
+<div class="car" id="car" tabindex="0" aria-label="Presentation slides"></div><a class="btn" style="margin-top:24px" href="DeeDao_Thesis_Presentation_Jiaxi_Gao.pdf" download>Download the PDF, 12.5 MB</a></div></section>
+
+<style>
+#films{background:var(--ink);color:var(--white)}.fm{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);margin-top:34px;align-items:start}
+.fm video{width:100%;border-radius:18px;background:#0B141C}.fm h3{margin:18px 0 4px;font-size:22px;font-weight:600}.fm p{color:#C9D2DA}
+@media(max-width:700px){.fm{grid-template-columns:1fr}.fm figure+figure video{max-width:320px}}figure{margin:0}
+</style>
+<section id="films"><div class="w"><h2>Two films, <b>best with sound<i class="d">.</i></b></h2><div class="fm">
+<figure><video controls playsinline preload="none" poster="i/app.jpg" src="v/app-promo.mp4" style="aspect-ratio:16/9"></video><h3>The App, 1:30</h3><p>Match with local insiders, shape your own day, and hear the story behind each stop.</p></figure>
+<figure><video controls playsinline preload="none" poster="i/door.jpg" src="v/every-door.mp4" style="aspect-ratio:9/16"></video><h3>Every Door, 0:40</h3><p>Made for the Outpost, the screens travelers pass at the airport.</p></figure></div></div></section>
+
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}.two .btn{margin-top:26px}@media(max-width:700px){.two{grid-template-columns:1fr}}</style>
+<section id="kit" style="background:#F5F2ED"><div class="w"><h2>The Welcome Kit, <b>in 3D<i class="d">.</i></b></h2><img src="i/kit.jpg" alt="An envelope, a booklet in a clear sleeve and eight Point Point Cards" style="margin:26px 0;width:100%">
+<p>An envelope with a first-day booklet, a passport holder and a set of cards you simply point at. Open it, turn the pages and flip the cards.</p><a class="btn" style="margin-top:24px" href="https://nozomiryva.github.io/deedao-welcome-kit/">Open the 3D kit</a></div></section>
+<section id="book" style="background:var(--peach)"><div class="w two"><a href="https://heyzine.com/flip-book/e7d4d7f050.html"><img src="i/book.jpg" alt="Cover of the DeeDao process book" style="width:min(380px,100%);margin:auto;border-radius:4px 10px 10px 4px"></a>
+<div><h2>The process book, <b>252 pages<i class="d">.</i></b></h2><p style="margin-top:16px">Everything behind the project: research, insights, logo development, app iterations, user testing and final designs.</p><a class="btn" href="https://heyzine.com/flip-book/e7d4d7f050.html">Read the book</a></div></div></section>
+<script>{
+const c=document.getElementById('car'),n=29;c.innerHTML=Array.from({length:n},(_,i)=>`<img ${i>1?'loading="lazy"':''} src="s/s-${String(i+1).padStart(2,'0')}.jpg" alt="Slide ${i+1} of ${n}">`).join('');
+const cur=()=>Math.round(c.scrollLeft/(c.firstChild.offsetWidth+14)),go=d=>c.scrollTo({left:Math.max(0,Math.min(n-1,cur()+d))*(c.firstChild.offsetWidth+14),behavior:'smooth'});
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);c.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}};
+c.addEventListener('scroll',()=>ct.textContent=cur()+1+' / '+n);
+}</script></body></html>
